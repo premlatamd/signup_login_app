@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - SecureAuth{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg scale-in">
+                <div class="card-header text-white" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-person-circle me-2"></i> User Profile
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row mb-5">
+                        <div class="col-md-3 text-center">
+                            <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3" 
+                                 style="width: 140px; height: 140px; background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                <i class="bi bi-person-fill text-white" style="font-size: 5rem;"></i>
+                            </div>
+                            <div>
+                                <span class="badge {% if current_user.is_admin() %}bg-danger{% else %}bg-primary{% endif %} fs-6 px-3 py-2">
+                                    <i class="bi bi-{% if current_user.is_admin() %}shield-lock-fill{% else %}person-fill{% endif %} me-1"></i>
+                                    {{ current_user.role.upper() }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <h4 class="fw-bold mb-2">{{ current_user.first_name }} {{ current_user.last_name }}</h4>
+                            <p class="text-muted mb-4">
+                                <i class="bi bi-at me-1"></i>{{ current_user.username }}
+                            </p>
+                            
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="p-3 rounded" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="bi bi-envelope-fill text-primary me-2"></i>
+                                            <span class="fw-semibold">Email</span>
+                                        </div>
+                                        <p class="mb-0 ms-4">{{ current_user.email }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="bi bi-calendar-check text-success me-2"></i>
+                                            <span class="fw-semibold">Joined</span>
+                                        </div>
+                                        <p class="mb-0 ms-4">{{ current_user.created_at.strftime('%B %d, %Y') }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 rounded" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(8, 145, 178, 0.1));">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="bi bi-clock-history text-info me-2"></i>
+                                            <span class="fw-semibold">Last Login</span>
+                                        </div>
+                                        <p class="mb-0 ms-4">
+                                            {% if current_user.last_login %}
+                                                {{ current_user.last_login.strftime('%b %d, %I:%M %p') }}
+                                            {% else %}
+                                                First time
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="p-3 rounded" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="bi bi-shield-check text-success me-2"></i>
+                                            <span class="fw-semibold">Status</span>
+                                        </div>
+                                        <div class="ms-4">
+                                            <span class="badge bg-success me-2">Active</span>
+                                            {% if current_user.email_verified %}
+                                                <span class="badge bg-info">Verified</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h5 class="mb-4 fw-bold">
+                                <i class="bi bi-gear-wide-connected me-2"></i> Account Settings
+                            </h5>
+                            <div class="d-grid gap-2 d-md-flex">
+                                <a href="{{ url_for('change_password') }}" class="btn btn-warning">
+                                    <i class="bi bi-key-fill me-2"></i> Change Password
+                                </a>
+                                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                                    <i class="bi bi-arrow-left-circle me-2"></i> Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-lg mt-4">
+                <div class="card-header text-white" style="background: linear-gradient(135deg, #1e293b, #334155);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-shield-lock-fill me-2"></i> Security Features
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 rounded" style="background: rgba(16, 185, 129, 0.1);">
+                                <i class="bi bi-check-circle-fill text-success fs-3 me-3"></i>
+                                <span>Password encrypted with bcrypt</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 rounded" style="background: rgba(16, 185, 129, 0.1);">
+                                <i class="bi bi-check-circle-fill text-success fs-3 me-3"></i>
+                                <span>CSRF protection enabled</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 rounded" style="background: rgba(16, 185, 129, 0.1);">
+                                <i class="bi bi-check-circle-fill text-success fs-3 me-3"></i>
+                                <span>Session management active</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 rounded" style="background: rgba(16, 185, 129, 0.1);">
+                                <i class="bi bi-check-circle-fill text-success fs-3 me-3"></i>
+                                <span>Rate limiting protection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

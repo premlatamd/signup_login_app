@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SecureAuth{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-12 text-center">
+                <div class="mb-4">
+                    <i class="bi bi-shield-lock-fill pulse" style="font-size: 8rem; color: rgba(255,255,255,0.95);"></i>
+                </div>
+                <h1 class="display-3 fw-bold mb-4">Welcome to SecureAuth</h1>
+                <p class="lead mb-5 fs-5">
+                    A cutting-edge authentication system with role-based access control
+                </p>
+
+                {% if current_user.is_authenticated %}
+                    <div class="d-grid gap-3 col-md-6 mx-auto">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-speedometer2 me-2"></i> Go to Dashboard
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="row justify-content-center mb-5">
+                        <div class="col-md-10">
+                            <h3 class="mb-4 fw-bold">Choose Your Role</h3>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="card hover-card shadow-lg h-100" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                                        <div class="card-body p-5 text-white text-center">
+                                            <i class="bi bi-shield-lock-fill mb-3" style="font-size: 5rem;"></i>
+                                            <h3 class="fw-bold mb-3">Admin Login</h3>
+                                            <p class="mb-4">Full system access with user management capabilities</p>
+                                            <a href="{{ url_for('login') }}?role=admin" class="btn btn-light btn-lg w-100">
+                                                <i class="bi bi-gear-fill me-2"></i> Login as Admin
+                                            </a>
+                                            <div class="mt-4 p-3 rounded" style="background: rgba(0,0,0,0.2);">
+                                                <small class="d-block"><strong>Demo Credentials:</strong></small>
+                                                <small class="d-block">Username: <strong>admin</strong></small>
+                                                <small class="d-block">Password: <strong>Admin@123</strong></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card hover-card shadow-lg h-100" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                        <div class="card-body p-5 text-white text-center">
+                                            <i class="bi bi-person-circle mb-3" style="font-size: 5rem;"></i>
+                                            <h3 class="fw-bold mb-3">User Login</h3>
+                                            <p class="mb-4">Standard user access with personal dashboard</p>
+                                            <a href="{{ url_for('login') }}?role=user" class="btn btn-light btn-lg w-100">
+                                                <i class="bi bi-person-fill me-2"></i> Login as User
+                                            </a>
+                                            <div class="mt-4 p-3 rounded" style="background: rgba(0,0,0,0.2);">
+                                                <small class="d-block"><strong>Demo Credentials:</strong></small>
+                                                <small class="d-block">Username: <strong>user</strong></small>
+                                                <small class="d-block">Password: <strong>User@123</strong></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-5">
+                                <p class="text-white">Don't have an account?</p>
+                                <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg px-5">
+                                    <i class="bi bi-person-plus-fill me-2"></i> Create New Account
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center mb-5 fw-bold text-gradient display-5">Advanced Features</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-shield-check text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Secure Authentication</h5>
+                    <p class="card-text text-muted">
+                        Industry-standard bcrypt password hashing with CSRF protection and secure session management.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-person-badge text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Role-Based Access</h5>
+                    <p class="card-text text-muted">
+                        Sophisticated admin and user roles with granular permissions and access control mechanisms.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-key text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Password Reset</h5>
+                    <p class="card-text text-muted">
+                        Secure password recovery with time-limited tokens and email verification capabilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-speedometer2 text-danger" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Rate Limiting</h5>
+                    <p class="card-text text-muted">
+                        Advanced protection against brute-force attacks with intelligent rate limiting algorithms.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle text-info" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Form Validation</h5>
+                    <p class="card-text text-muted">
+                        Comprehensive client-side and server-side validation for enhanced data integrity.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-4">
+                        <i class="bi bi-lock-fill text-secondary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3">Account Security</h5>
+                    <p class="card-text text-muted">
+                        Automatic account lockout after failed attempts and security best practice implementation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
